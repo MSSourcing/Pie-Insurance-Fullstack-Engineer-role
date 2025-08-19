@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Senior Fullstack Engineer (Contract) — Pie Insurance</title>
+  <meta name="description" content="Neon–glitch, cyberpunk job description for Senior Fullstack Engineer (Contract) at Pie Insurance — TypeScript, Node.js, React, GraphQL, AWS." />
+
+  <!-- Fonts (with safe fallbacks) -->
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700&family=Inter:wght@300;400;600;800&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --bg:#0a0f1f;
+      --bg-2:#091022;
+      --panel:#0e1428cc;
+      --txt:#e7f4ff;
+      --muted:#a8b4c7;
+      --primary:#8b5cf6;
+      --primary-2:#06b6d4;
+      --acid:#22d3ee;
+      --lime:#a3e635;
+      --danger:#ff4d6d;
+      --ok:#10b981;
+      --card:#0f1736ee;
+      --glow: 0 0 16px rgba(139,92,246,.45), 0 0 32px rgba(6,182,212,.25);
+      --ring: 0 0 0 1px #8b5cf680, 0 0 0 6px #06b6d440;
+    }
+
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, "Helvetica Neue", Arial, "Noto Sans", "Liberation Sans", sans-serif;
+      color:var(--txt);
+      background: radial-gradient(1200px 800px at 80% -10%, #1b2a52 0%, transparent 60%),
+                  radial-gradient(1200px 800px at -10% 120%, #04102a 0%, transparent 60%),
+                  linear-gradient(180deg, var(--bg), var(--bg-2) 60%, #050915 100%);
+      overflow-x:hidden;
+    }
+
+    /* Subtle animated starfield */
+    .stars, .stars2, .stars3{
+      position:fixed; inset:0; z-index:-1; background-repeat:repeat;
+      background-image:radial-gradient(1px 1px at 20px 30px,#fff8,transparent 1px),
+                       radial-gradient(1px 1px at 40px 70px,#fff8,transparent 1px),
+                       radial-gradient(1px 1px at 50px 160px,#fff8,transparent 1px),
+                       radial-gradient(1px 1px at 90px 40px,#fff8,transparent 1px);
+      animation: drift 180s linear infinite;
+      opacity:.25;
+    }
+    .stars2{ animation-duration:240s; opacity:.18; filter:blur(.3px)}
+    .stars3{ animation-duration:360s; opacity:.12; filter:blur(.6px)}
+    @keyframes drift { from{background-position:0 0, 0 0, 0 0, 0 0} to{background-position:-2000px 1000px, -1500px 800px, -1000px 600px, -500px 400px} }
+
+    .wrap{max-width:1080px; margin:0 auto; padding:24px 16px 80px}
+
+    /* Header / hero */
+    header{
+      position:relative; margin-top:24px; padding:28px 22px 24px;
+      background:linear-gradient(180deg, #11193b 0%, #0a1131 100%);
+      border:1px solid #24306b; border-radius:16px; box-shadow: var(--glow);
+      overflow:hidden; isolation:isolate;
+    }
+    header:before, header:after{
+      content:""; position:absolute; inset:-1px;
+      background: conic-gradient(from 180deg, #8b5cf6, #06b6d4, #8b5cf6);
+      filter:blur(24px); z-index:-1; opacity:.15;
+    }
+    .brand{
+      display:flex; align-items:center; gap:12px; letter-spacing:.12em; text-transform:uppercase;
+      color:#a7b8ff; font-family:Orbitron, Inter, sans-serif; font-weight:700; font-size:12px;
+    }
+    .brand .dot{width:8px; height:8px; border-radius:999px; background:linear-gradient(90deg, var(--primary), var(--acid)); box-shadow:0 0 8px #8b5cf6aa}
+    h1{
+      margin:10px 0 8px; font-family:Orbitron, Inter, sans-serif; font-size:clamp(28px, 4.5vw, 44px);
+      line-height:1.05; letter-spacing:.02em; background:linear-gradient(90deg,#e7f4ff 0%, #b8ccff 50%, #8b5cf6 100%);
+      -webkit-background-clip:text; background-clip:text; color:transparent; text-shadow: 0 0 20px #0ae0ff20;
+    }
+    .kicker{
+      color:#b6c5e7; font-size:15px; line-height:1.6; max-width:860px;
+    }
+    .tags{display:flex; flex-wrap:wrap; gap:8px; margin-top:14px}
+    .tag{
+      font:600 12px/1 Inter, sans-serif; letter-spacing:.04em; text-transform:uppercase;
+      color:#cfe6ff; padding:9px 12px; border-radius:999px; border:1px solid #2a3a7a;
+      background:linear-gradient(180deg,#0b1440, #0b1234); box-shadow: inset 0 0 12px #0ae0ff10;
+    }
+
+    /* Glitch marquee */
+    .marquee{
+      margin:18px -8px -8px; padding:10px 8px; border-top:1px dashed #274087; border-bottom:1px dashed #274087;
+      color:#9bc9ff; font-family:"Share Tech Mono", ui-monospace, Menlo, monospace; font-size:13px; white-space:nowrap; overflow:hidden;
+    }
+    .marquee span{ display:inline-block; padding-left:100%; animation: ticker 26s linear infinite}
+    @keyframes ticker{ 100% { transform: translateX(-100%)} }
+
+    /* Section cards */
+    section{
+      margin-top:22px; padding:22px 18px; background:linear-gradient(180deg,#0b1331cc,#0a122ecc);
+      border:1px solid #24306b; border-radius:16px; box-shadow: var(--glow);
+    }
+    section h2{
+      margin:0 0 12px; font:800 clamp(18px,3.3vw,22px)/1.2 Inter, sans-serif; letter-spacing:.02em;
+      display:flex; align-items:center; gap:10px;
+    }
+    .h2fx{ width:10px; height:10px; border-radius:2px; background:linear-gradient(135deg,var(--primary),var(--acid)); box-shadow:0 0 14px #06b6d4aa}
+    p{margin:10px 0 12px; color:#cfe0ff; line-height:1.7; font-size:15.5px}
+    ul{margin:8px 0 0 0; padding:0 0 0 18px; color:#cfe0ff}
+    li{margin:8px 0; line-height:1.65}
+    .grid{ display:grid; gap:14px}
+    @media (min-width:860px){ .grid{ grid-template-columns:1fr 1fr } }
+
+    .pill{
+      display:inline-flex; align-items:center; gap:10px; padding:10px 12px; border-radius:999px;
+      border:1px solid #274087; background:linear-gradient(180deg,#0c1644,#0a1034);
+      color:#cfe0ff; font-size:13px; letter-spacing:.02em;
+    }
+    .dot{display:inline-block; width:8px; height:8px; border-radius:999px; background:linear-gradient(90deg,#8b5cf6,#06b6d4); box-shadow:0 0 10px #8b5cf680}
+    .stack{ display:flex; flex-wrap:wrap; gap:8px; margin-top:8px }
+
+    .note{
+      margin-top:8px; padding:10px 12px; border-radius:12px; border:1px dashed #3350a2;
+      color:#b8d5ff; background:linear-gradient(180deg,#0a143acc,#07102ecc);
+      font-size:13px;
+    }
+
+    /* CTA buttons */
+    .cta{
+      display:flex; flex-wrap:wrap; gap:12px; margin-top:14px;
+    }
+    .btn{
+      --bg1:#1b0b49; --bg2:#0d1a4b; --border:#3a2d85;
+      display:inline-flex; align-items:center; gap:10px; padding:14px 16px; border-radius:12px;
+      border:1px solid var(--border);
+      background:
+        radial-gradient(120px 60px at 20% 0%, #8b5cf640, transparent 60%),
+        linear-gradient(180deg, var(--bg1), var(--bg2));
+      color:#e7f4ff; text-decoration:none; font-weight:700; letter-spacing:.02em;
+      box-shadow: var(--glow);
+      transition: transform .15s ease, box-shadow .2s ease;
+    }
+    .btn:hover{ transform: translateY(-1px); box-shadow: 0 0 0 1px #8b5cf680, 0 0 24px #06b6d455 }
+    .btn.secondary{ --bg1:#06283b; --bg2:#061a2c; --border:#135971 }
+    .btn .swash{ width:16px; height:16px; border-radius:3px; background:linear-gradient(135deg,#8b5cf6,#06b6d4); box-shadow:0 0 12px #06b6d488}
+
+    /* Footer */
+    footer{
+      margin:28px 0 0; padding:16px 0 40px; text-align:center; color:#96b6ff; font-size:12.5px;
+      opacity:.85;
+    }
+
+    /* Small decorative scanline */
+    .scanline{
+      position:fixed; inset:0; pointer-events:none; background: repeating-linear-gradient(180deg, #ffffff08 0 1px, transparent 1px 2px);
+      mix-blend-mode:overlay; opacity:.15; z-index:9999;
+      animation: flicker 5s linear infinite;
+    }
+    @keyframes flicker{
+      0%, 19%, 21%, 23%, 80%, 100%{opacity:.15}
+      20%, 22%{opacity:.1}
+    }
+
+    /* Code-styled chips */
+    .chip{
+      display:inline-flex; align-items:center; gap:8px; font:600 12px/1 Inter, sans-serif; color:#bfe3ff;
+      padding:8px 10px; border-radius:9px; border:1px solid #2a3a7a; background:linear-gradient(180deg,#0b1440,#091236);
+    }
+    .chip .blink{ width:6px; height:12px; background:#22d3ee; box-shadow:0 0 10px #22d3ee80; animation: blink 1.6s steps(2) infinite }
+    @keyframes blink{ 50%{opacity:0.15} }
+    .mono{ font-family:"Share Tech Mono", ui-monospace, Menlo, monospace }
+
+    /* Divider */
+    .divider{ height:1px; background:linear-gradient(90deg, transparent, #2a3a7a, transparent); margin:18px 0 10px }
+
+    /* Tiny badges row */
+    .badges{ display:flex; flex-wrap:wrap; gap:8px; margin-top:6px }
+    .badge{ border:1px solid #2a3a7a; border-radius:8px; padding:6px 8px; color:#bfe3ff; font-size:12px; background:linear-gradient(180deg,#0b1440,#091236) }
+  </style>
+</head>
+<body>
+  <div class="stars"></div>
+  <div class="stars2"></div>
+  <div class="stars3"></div>
+  <div class="scanline"></div>
+
+  <div class="wrap">
+    <header>
+      <div class="brand"><span class="dot"></span> PIE INSURANCE • ENGINEERING</div>
+      <h1>Senior Fullstack Engineer (Contract)</h1>
+      <p class="kicker">
+        Join Pie’s globally distributed engineering org to build secure, scalable products for agents, partners, and policyholders.
+        You’ll work ~<strong>70% backend</strong> (TypeScript/Node.js, GraphQL, services on AWS) and ~<strong>20–30% frontend</strong> (React/TypeScript), leading
+        system design, shipping high‑quality code, and owning it in production.
+      </p>
+      <div class="tags">
+        <span class="tag">Contract via Deel</span>
+        <span class="tag">Remote • Romania preferred</span>
+        <span class="tag">Comp: $5k–$9k / mo</span>
+        <span class="tag">TypeScript • Node • React</span>
+        <span class="tag">GraphQL • AWS</span>
+      </div>
+      <div class="marquee mono">
+        <span> NOW HIRING → Senior Fullstack Engineer (Contract) • System design • Cloud‑native • CI/CD • Observability • Ownership • TypeScript 5 • Node 20+ • React • GraphQL • AWS • Security‑minded • Impact at scale • </span>
+      </div>
+      <div class="cta" style="margin-top:16px">
+        <!-- TODO: Replace mailto with your address -->
+        <a class="btn" href="mailto:recruiting@yourdomain.com?subject=Application%20-%20Senior%20Fullstack%20Engineer%20(Contract)%20-%20Pie&body=Hi%20Pie%20Engineering%2C%0D%0A%0D%0AMy%20name%20is%20...%20and%20I%E2%80%99m%20interested%20in%20the%20Senior%20Fullstack%20Engineer%20(Contract)%20role.%20Here%E2%80%99s%20my%20CV%20and%20a%20brief%20summary%20of%20my%20experience...%0D%0A">
+          <span class="swash"></span> Apply Now
+        </a>
+        <a class="btn secondary" href="#role">
+          <span class="swash"></span> Explore the Role
+        </a>
+      </div>
+    </header>
+
+    <section id="mission">
+      <h2><span class="h2fx"></span> The Mission</h2>
+      <p>
+        Pie Insurance is reimagining how small businesses access workers’ compensation—modern, intuitive, and fair.
+        Our engineers power that mission with resilient services, clean APIs, and a strong DevOps culture. As a Senior Fullstack Engineer,
+        you’ll design and deliver customer‑facing capabilities and platform primitives that scale.
+      </p>
+      <div class="stack">
+        <span class="pill"><span class="dot"></span> Product squads with real ownership</span>
+        <span class="pill"><span class="dot"></span> Cloud‑native first principles</span>
+        <span class="pill"><span class="dot"></span> Quality + Observability culture</span>
+      </div>
+    </section>
+
+    <section id="highlights">
+      <h2><span class="h2fx"></span> Highlights</h2>
+      <div class="grid">
+        <div>
+          <p><strong>Own systems, not just tickets.</strong> Lead end‑to‑end delivery from design to production with an eye on scalability, security, and code health.</p>
+          <ul>
+            <li>Drive architecture decisions and RFCs. Contribute to domain modeling and API contracts.</li>
+            <li>Champion testing strategy, CI/CD, and runtime reliability.</li>
+            <li>Mentor peers through design reviews, pairing, and documentation.</li>
+          </ul>
+        </div>
+        <div>
+          <p><strong>Backend‑heavy, fullstack savvy.</strong> You’ll mostly build services and APIs in TypeScript/Node, with meaningful React frontend work.</p>
+          <ul>
+            <li>REST/GraphQL APIs, data modeling (SQL/NoSQL), caching, messaging.</li>
+            <li>React + TypeScript for web surfaces; accessibility and performance in mind.</li>
+            <li>AWS‑centric delivery (e.g., ECS/Fargate/Lambda, API Gateway/ALB, S3, RDS/DynamoDB, CloudWatch).</li>
+          </ul>
+        </div>
+      </div>
+      <div class="note mono">Interview prep: TypeScript 5, Node 20+, npm, Jest. Bring your preferred whiteboarding tool for system design (e.g., Whimsical / draw.io). Turn off AI assistants in your IDE for the coding interview.</div>
+    </section>
+
+    <section id="role">
+      <h2><span class="h2fx"></span> What You’ll Do</h2>
+      <ul>
+        <li><strong>System Design Leadership:</strong> Collaborate on requirements, propose architectures, diagram flows, weigh trade‑offs, and communicate decisions clearly.</li>
+        <li><strong>Build & Ship:</strong> Implement services, modules, and UIs with high bar for correctness, performance, and security. Write maintainable tests.</li>
+        <li><strong>DevEx & CI/CD:</strong> Improve pipelines, IaC, and observability; reduce friction between code and production.</li>
+        <li><strong>Production Ownership:</strong> Participate in on‑call/incident response; prioritize prevention and steady‑state reliability.</li>
+        <li><strong>Mentor & Level‑up:</strong> Raise standards through reviews, docs, and cross‑team collaboration.</li>
+      </ul>
+      <div class="stack">
+        <span class="chip"><span class="blink"></span> End‑to‑End Ownership</span>
+        <span class="chip"><span class="blink"></span> Clean Architecture</span>
+        <span class="chip"><span class="blink"></span> Defense‑in‑Depth</span>
+      </div>
+    </section>
+
+    <section id="requirements">
+      <h2><span class="h2fx"></span> What We’re Looking For</h2>
+      <div class="grid">
+        <div>
+          <ul>
+            <li><strong>Backend depth (4+ years):</strong> Node.js/TypeScript, REST/GraphQL, API design, performance, and reliability in production.</li>
+            <li><strong>Frontend experience (2+ years):</strong> React + TypeScript; SSR or state management a plus.</li>
+            <li><strong>Cloud‑native mindset:</strong> Practical AWS experience and understanding of cost, security, and scaling.</li>
+            <li><strong>System design fluency:</strong> Microservices, service boundaries, data flows, and distributed‑systems tradeoffs.</li>
+          </ul>
+        </div>
+        <div>
+          <ul>
+            <li><strong>DevOps & Observability:</strong> CI/CD, containers, infrastructure‑as‑code, metrics/logs/traces.</li>
+            <li><strong>Data:</strong> Solid with relational databases; comfortable choosing SQL/NoSQL fit‑for‑purpose.</li>
+            <li><strong>Collaboration:</strong> Clear communicator who partners with Product/Design and documents decisions.</li>
+            <li><strong>Ownership:</strong> You ship, monitor, and continuously improve what you build.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="divider"></div>
+      <p class="mono" style="opacity:.9">Bonus: Exposure to C#/.NET, Java, or prior insurance/fintech domain work.</p>
+    </section>
+
+    <section id="stack">
+      <h2><span class="h2fx"></span> Tech Stack Snapshot</h2>
+      <div class="stack">
+        <span class="pill"><span class="dot"></span> TypeScript • Node.js • React</span>
+        <span class="pill"><span class="dot"></span> GraphQL • REST</span>
+        <span class="pill"><span class="dot"></span> AWS (ECS/Fargate/Lambda • API GW/ALB • S3 • RDS/DynamoDB • CloudWatch)</span>
+        <span class="pill"><span class="dot"></span> Docker • GitHub Actions</span>
+        <span class="pill"><span class="dot"></span> SQL & NoSQL</span>
+        <span class="pill"><span class="dot"></span> IaC • Observability</span>
+      </div>
+      <div class="badges">
+        <span class="badge mono">Node ≥ 20</span>
+        <span class="badge mono">TypeScript 5.x</span>
+        <span class="badge mono">Jest</span>
+        <span class="badge mono">Accessibility‑minded UI</span>
+      </div>
+    </section>
+
+    <section id="why">
+      <h2><span class="h2fx"></span> Why Pie</h2>
+      <ul>
+        <li><strong>Impact at scale:</strong> Your work powers mission‑critical experiences across the insurance value chain.</li>
+        <li><strong>Foundational role:</strong> Help shape engineering culture, tooling, and practices in a growing global org.</li>
+        <li><strong>Remote‑first:</strong> Collaborate across time zones with ~4–6 hours US overlap preferred.</li>
+        <li><strong>Growth:</strong> Opportunities to lead, drive cross‑team initiatives, and contribute to platform architecture.</li>
+      </ul>
+    </section>
+
+    <section id="details">
+      <h2><span class="h2fx"></span> The Details</h2>
+      <div class="grid">
+        <div>
+          <ul>
+            <li><strong>Engagement:</strong> Independent contractor via Deel.</li>
+            <li><strong>Location:</strong> Remote (Romania preferred).</li>
+            <li><strong>Compensation:</strong> $5,000 – $9,000 USD / month (DOE; salary shouldn’t be a stopper).</li>
+          </ul>
+        </div>
+        <div>
+          <ul>
+            <li><strong>Hardware:</strong> Mac preferred (Windows available).</li>
+            <li><strong>Duration:</strong> Long‑term intent; full‑time engagement.</li>
+            <li><strong>Benefits:</strong> Contractor model (future EoR being explored).</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="process">
+      <h2><span class="h2fx"></span> Interview Flow</h2>
+      <ul>
+        <li><strong>System Design (60m):</strong> Collaborative whiteboard session—diagram, justify choices, and discuss trade‑offs.</li>
+        <li><strong>Coding (90m):</strong> TypeScript exercise locally (Node ≥20, TS 5, npm, Jest). No AI assistants during the interview.</li>
+        <li><strong>Cross‑Team & Principles (60m):</strong> How you collaborate with Product/UX/other teams; operating principles in practice.</li>
+      </ul>
+      <div class="note">
+        Bring a diagramming tool you like (e.g., Zoom whiteboard, Whimsical, draw.io). Expect pragmatic cloud/service discussions—naming specific AWS services is welcome but not required.
+      </div>
+      <div class="cta">
+        <!-- TODO: Replace mailto with your address -->
+        <a class="btn" href="mailto:recruiting@yourdomain.com?subject=Application%20-%20Senior%20Fullstack%20Engineer%20(Contract)%20-%20Pie&body=Hi%20Pie%20Engineering%2C%0D%0A%0D%0AHere%20is%20my%20resume%20for%20the%20Senior%20Fullstack%20Engineer%20(Contract)%20role.%0D%0A">
+          <span class="swash"></span> Apply Now
+        </a>
+        <a class="btn secondary" href="#top">
+          <span class="swash"></span> Back to Top
+        </a>
+      </div>
+    </section>
+
+    <footer>
+      © <span class="mono">Pie Insurance</span> • Building fair insurance with modern engineering.
+    </footer>
+  </div>
+</body>
+</html>
